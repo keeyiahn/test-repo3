@@ -1,0 +1,19 @@
+apiVersion: numaflow.numaproj.io/v1alpha1
+kind: Pipeline
+metadata:
+  name: <pipeline-name>
+spec:
+  vertices:
+    - name: generator-source-1
+      scale:
+        min: 1
+      source:
+        generator: {}
+    - name: log-sink-1
+      scale:
+        min: 1
+      sink:
+        log: {}
+  edges:
+    - from: generator-source-1
+      to: log-sink-1
